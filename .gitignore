@@ -1,0 +1,18 @@
+#environment Vars
+.env
+envrc
+env/
+venv/
+ENV/
+.venv
+.node_modules
+__pycache__/
+# For Flask
+instance/
+.webassets-cache
+
+
+# For VS_CODE CONFIGS
+.vs_code
+.idea
+.streamlit/secrets.toml
