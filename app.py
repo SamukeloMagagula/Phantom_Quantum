@@ -41,13 +41,19 @@ PORT = 8000
 
 ROLES = ["alice", "bob", "eve"]
 MAX_NAME_LENGTH = 40
-MIN_PASSWORD_LENGTH = 4
+MIN_PASSWORD_LENGTH = 8
 
 # ---- Admin console (constant login) ----------------------------------
-# Only this account can see the LOGS + STATS console. Password can be
-# overridden with QB_ADMIN_PASSWORD; defaults to the constant below.
+# Admin account is required via env var QB_ADMIN_PASSWORD. There is no
+# hardcoded fallback — the server refuses to start without it so a clone
+# of this repo cannot be run with default credentials.
 ADMIN_USERNAME = "PhantomSupport"
-ADMIN_PASSWORD = os.environ.get("QB_ADMIN_PASSWORD") or "QuantumPhysics"
+ADMIN_PASSWORD = os.environ.get("QB_ADMIN_PASSWORD")
+if not ADMIN_PASSWORD:
+    raise RuntimeError(
+        "QB_ADMIN_PASSWORD environment variable must be set. "
+        "Example: export QB_ADMIN_PASSWORD='your-strong-password'"
+    )
 
 app = Flask(__name__, static_folder=None)
 app.config["SECRET_KEY"] = secrets.token_hex(32)

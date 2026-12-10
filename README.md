@@ -18,8 +18,9 @@ or grab two friends for live group play. No teacher required.
 - **Group play stays** — same groups of three (Alice/Bob/Eve), now
   self-serve: any group member switches the group's lab from the nav bar.
   Each group picks its own lab independently.
-- **Admin console** — log in as `PhantomSupport` (password `QuantumPhysics`,
-  override with the `QB_ADMIN_PASSWORD` env var) to see app stats and the
+- **Admin console** — log in as `PhantomSupport` (password must be set via
+  the `QB_ADMIN_PASSWORD` env var; the server refuses to start without it)
+  to see app stats and the
   full event log: signups, logins, messages, QKD sessions, mission clears,
   lab switches. This account sees ONLY logs + stats — it does not run the game.
 
